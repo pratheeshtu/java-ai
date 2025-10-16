@@ -1,0 +1,44 @@
+plugins {
+    /*id 'java'
+    id 'org.springframework.boot' version '3.2.5'
+    id 'io.spring.dependency-management' version '1.1.4'
+    */
+    id("org.springframework.boot") version "3.1.0"
+    id("io.spring.dependency-management") version "1.1.0"
+    id("java")
+    //id("application")
+    id("war")
+}
+
+group = 'org.example'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    runtimeOnly("org.springframework.boot:spring-boot-starter-tomcat") {
+        because("External Tomcat provides the servlet container")
+    }
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    implementation 'mysql:mysql-connector-java:8.0.33'
+    //implementation 'dev.langchain4j:langchain4j:0.31.0'
+   // implementation 'dev.langchain4j:langchain4j-open-ai:0.31.0'
+    //implementation 'dev.langchain4j:langchain4j-hugging-face:0.33.0'
+    // https://mvnrepository.com/artifact/dev.langchain4j/langchain4j-hugging-face
+    implementation("dev.langchain4j:langchain4j-hugging-face:1.7.1-beta14")
+    testImplementation platform('org.junit:junit-bom:5.10.0')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+test {
+    useJUnitPlatform()
+}
+
+war {
+    archiveFileName = "smartloanasst.war"
+}
+
